@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 評估產出（報告不進版控）
+**/reports/
+*_report_*.json
+*_report_*.md
+
+# 本機環境
+.DS_Store
+.env
+*.log

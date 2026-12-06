@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 週1 Agent 失敗模式測試
+        working-directory: week1-agent-failure-tests
+        run: python test_react_failures.py
+
+      - name: 週2 評估管線與品質閘門
+        working-directory: week2-eval-quality-gate
+        run: python test_eval_pipeline.py
+
+      - name: 週3 RAG 度量指標
+        working-directory: week3-rag-variance
+        run: python test_rag_variance.py
